@@ -1,0 +1,212 @@
+[
+  {
+    "question": "Tell me about a time you led a team through a difficult project.",
+    "answer": "At my previous company, we were building a real-time payment processing system with a 6-month deadline. I was leading a team of 5 engineers. The challenge was that two senior developers left mid-project. My task was to restructure the team and keep the delivery on track. I immediately onboarded two contractors, created pair-programming sessions to transfer knowledge, and re-scoped the MVP by cutting non-critical features. I held daily standups and unblocked the team proactively. As a result, we delivered the core payment pipeline on time, and the system processed over $2M in transactions in its first month.",
+    "job_description": "We are looking for a senior software engineer with leadership experience, capable of managing cross-functional teams and delivering complex projects.",
+    "question_type": "behavioral",
+    "scores": { "relevance": 92, "depth": 88, "clarity": 85, "confidence": 87, "structure": 95, "sentiment": 83 }
+  },
+  {
+    "question": "Explain the difference between SQL and NoSQL databases.",
+    "answer": "SQL databases are relational — they store data in tables with defined schemas and enforce ACID transactions. Examples include PostgreSQL and MySQL. NoSQL databases are non-relational and come in several types: document stores like MongoDB, key-value stores like Redis, column-family stores like Cassandra, and graph databases like Neo4j. SQL is ideal when data relationships are well-defined and consistency is critical, like financial systems. NoSQL shines when you need horizontal scalability, flexible schemas, or high write throughput, like in real-time analytics or social media feeds. The choice depends on your access patterns and consistency requirements.",
+    "job_description": "Backend engineer role requiring deep knowledge of database systems, distributed architecture, and API design.",
+    "question_type": "technical",
+    "scores": { "relevance": 95, "depth": 91, "clarity": 93, "confidence": 88, "structure": 87, "sentiment": 78 }
+  },
+  {
+    "question": "How do you handle disagreements with your manager?",
+    "answer": "I think it is important to communicate openly. When I disagree with my manager, I usually schedule a one-on-one and share my perspective with data. For example, my manager once wanted to ship a feature without proper testing because of a deadline. I explained the technical debt risk and showed historical bug rates from similar decisions. We reached a compromise to do a limited beta release with monitoring. I believe constructive disagreement leads to better outcomes and I always make sure to align on the final decision and execute fully once it is made.",
+    "job_description": "Looking for a collaborative engineer who works well with stakeholders and can navigate organizational dynamics.",
+    "question_type": "behavioral",
+    "scores": { "relevance": 88, "depth": 80, "clarity": 84, "confidence": 79, "structure": 82, "sentiment": 76 }
+  },
+  {
+    "question": "Design a URL shortening service like bit.ly.",
+    "answer": "I would design this as a distributed system. For the core service: a POST /shorten API takes a long URL, generates a unique 6-character base62 hash, stores the mapping in a database, and returns the short URL. For reads, GET /:code does a fast lookup and redirects with HTTP 301 or 302. For storage, I would use a SQL database for simplicity initially, but migrate to a key-value store like DynamoDB for scale since the access pattern is pure key lookups. To handle 10K writes/sec and 100K reads/sec, I would add a Redis cache layer in front of the DB for hot links. For the hash, I would use a counter incremented in a distributed way — using Zookeeper or a dedicated ID generation service. For availability, I would deploy across multiple regions with a CDN for redirect responses.",
+    "job_description": "Senior backend role requiring system design expertise, distributed systems knowledge, and experience with high-scale architectures.",
+    "question_type": "technical",
+    "scores": { "relevance": 96, "depth": 93, "clarity": 89, "confidence": 90, "structure": 88, "sentiment": 80 }
+  },
+  {
+    "question": "Where do you see yourself in 5 years?",
+    "answer": "In five years I see myself growing into a senior or lead engineering role. I want to deepen my expertise in distributed systems and possibly move toward a staff engineer track where I can drive technical direction. I am also interested in mentoring junior engineers — I believe sharing knowledge is a force multiplier for the team. I am attracted to companies like yours because of the scale of problems you solve, and I think this role would give me the right foundation to grow in that direction.",
+    "job_description": "Growing tech company looking for engineers who are career-driven and aligned with long-term company growth.",
+    "question_type": "hr",
+    "scores": { "relevance": 85, "depth": 75, "clarity": 82, "confidence": 80, "structure": 73, "sentiment": 86 }
+  },
+  {
+    "question": "What is your approach to debugging a production issue?",
+    "answer": "My first step is to assess the blast radius — how many users are affected and is the system down or degraded. Then I look at recent deployments using our change management logs, since most production issues are caused by recent changes. I check metrics, logs, and distributed traces — I use tools like Datadog and Jaeger. I form a hypothesis quickly and test it without making changes to prod unless necessary. If it is a critical outage I keep stakeholders updated every 15 minutes. Once resolved, I write a post-mortem with timeline, root cause, and prevention steps. The goal is mean time to resolution under 30 minutes for critical issues.",
+    "job_description": "Site reliability and backend engineering role requiring strong incident response and observability skills.",
+    "question_type": "technical",
+    "scores": { "relevance": 94, "depth": 90, "clarity": 91, "confidence": 89, "structure": 86, "sentiment": 81 }
+  },
+  {
+    "question": "Describe a time when you had to learn something new very quickly.",
+    "answer": "When I joined my last team, they had just migrated to Kubernetes and I had no prior experience with it. I had two weeks before my first feature deployment. I dedicated evenings to the official Kubernetes documentation and built a test cluster locally. I also paired with a senior DevOps engineer for three days. I created a personal cheat sheet of the most common kubectl commands and YAML patterns. By the end of two weeks, I had deployed my feature and written a guide for other new joiners. My manager mentioned it during my review as an example of self-driven learning.",
+    "job_description": "Fast-paced startup looking for engineers who can adapt quickly and pick up new technologies independently.",
+    "question_type": "behavioral",
+    "scores": { "relevance": 90, "depth": 85, "clarity": 88, "confidence": 84, "structure": 91, "sentiment": 85 }
+  },
+  {
+    "question": "Explain how React's virtual DOM works.",
+    "answer": "React maintains an in-memory representation of the actual DOM called the virtual DOM. When component state or props change, React creates a new virtual DOM tree and diffs it against the previous one using a reconciliation algorithm called Fiber. This diffing process is O(n) because React makes heuristic assumptions — components of different types produce different trees, and developers can provide keys to help identify list items. Once React identifies the minimal set of changes needed, it batches and applies those updates to the real DOM in a single pass. This is more efficient than directly manipulating the DOM on every state change, because real DOM operations are expensive and can trigger reflows and repaints.",
+    "job_description": "Frontend engineer role with deep React expertise required.",
+    "question_type": "technical",
+    "scores": { "relevance": 96, "depth": 92, "clarity": 90, "confidence": 87, "structure": 85, "sentiment": 77 }
+  },
+  {
+    "question": "Tell me about your greatest professional failure.",
+    "answer": "My biggest failure was under-communicating during a critical project. I was building a data pipeline and discovered mid-way that the upstream schema was changing. I assumed I could handle it quietly and adapt the pipeline without escalating. I was wrong — the schema change broke the pipeline on the day of a major client demo. My manager and the client were both surprised. The lesson I took was: always surface blockers early, even if you think you can handle them. Since then, I proactively share risks in status updates and have adopted a 'no surprises' policy with my stakeholders.",
+    "job_description": "Company values transparency, accountability, and a growth mindset.",
+    "question_type": "behavioral",
+    "scores": { "relevance": 87, "depth": 82, "clarity": 86, "confidence": 75, "structure": 84, "sentiment": 68 }
+  },
+  {
+    "question": "What is the difference between process and thread?",
+    "answer": "A process is an independent program in execution with its own memory space, file handles, and system resources. Threads are units of execution within a process that share the process's memory and resources. Processes are isolated from each other — a crash in one process does not affect others. Threads are lightweight but require synchronization primitives like mutexes and semaphores to avoid race conditions since they share memory. Context switching between threads is faster than between processes. In Python, the Global Interpreter Lock means threads don't achieve true parallelism for CPU-bound tasks — you'd use multiprocessing instead. In Java or Go, threads and goroutines respectively give you true concurrency.",
+    "job_description": "Systems programming and backend engineering role requiring OS and concurrency knowledge.",
+    "question_type": "technical",
+    "scores": { "relevance": 94, "depth": 91, "clarity": 89, "confidence": 86, "structure": 83, "sentiment": 76 }
+  },
+  {
+    "question": "How do you prioritize tasks when everything seems urgent?",
+    "answer": "I use a combination of impact vs effort analysis and explicit alignment with my manager. First I list all tasks and categorize them by urgency and business impact. I use the Eisenhower matrix loosely — truly urgent and important things get done first. For things that are all marked high priority by different stakeholders, I escalate to get a single decision maker to rank them. I communicate my current priorities publicly in Slack so stakeholders can flag if my ordering is wrong. I also protect blocks of deep work time in my calendar for complex tasks that can not be done in fragments.",
+    "job_description": "Engineering manager role at a high-growth startup requiring strong organizational and prioritization skills.",
+    "question_type": "situational",
+    "scores": { "relevance": 89, "depth": 83, "clarity": 87, "confidence": 82, "structure": 80, "sentiment": 79 }
+  },
+  {
+    "question": "Explain the concept of database indexing.",
+    "answer": "An index is a data structure that improves the speed of data retrieval operations. Without an index, the database must do a full table scan — O(n). With an index like a B-tree, lookups become O(log n). Indexes are created on columns that are frequently queried in WHERE, JOIN, or ORDER BY clauses. The tradeoff is that indexes take up extra disk space and slow down writes because the index must be updated on every insert, update, or delete. Composite indexes work on multiple columns and order matters — a composite index on (a, b) helps queries filtering on a or on both a and b, but not queries filtering only on b. Covering indexes include all columns needed for a query so the DB never needs to touch the main table.",
+    "job_description": "Backend engineer with strong database optimization and query performance skills.",
+    "question_type": "technical",
+    "scores": { "relevance": 95, "depth": 93, "clarity": 91, "confidence": 88, "structure": 86, "sentiment": 77 }
+  },
+  {
+    "question": "Why do you want to leave your current job?",
+    "answer": "I have learned a great deal at my current company and I am proud of what my team has built. However, I feel I have reached a plateau in terms of growth. The projects available to me now are smaller in scope and I am looking for the opportunity to work on larger-scale distributed systems problems. I am also motivated by the mission of this company — building tools that directly impact productivity for millions of users resonates with me more than the B2B SaaS space I have been in. I want to be intentional about my next move and this role seems like the right fit for where I want to grow.",
+    "job_description": "Mission-driven company looking for engineers who align with company values and culture.",
+    "question_type": "hr",
+    "scores": { "relevance": 86, "depth": 78, "clarity": 85, "confidence": 80, "structure": 74, "sentiment": 81 }
+  },
+  {
+    "question": "What is eventual consistency in distributed systems?",
+    "answer": "Eventual consistency is a consistency model used in distributed systems where, given enough time without new updates, all replicas of a given piece of data will converge to the same value. It is weaker than strong consistency, which guarantees every read returns the most recent write. Eventual consistency trades consistency for availability and partition tolerance — the AP end of the CAP theorem. It is used in systems like DynamoDB, Cassandra, and DNS. In practice, this means users might see stale data momentarily, but the system will self-heal. Use cases include user profile updates, shopping carts, and social media feeds where reading slightly stale data is acceptable. Conflict resolution strategies like last-write-wins or vector clocks are used to handle concurrent updates.",
+    "job_description": "Distributed systems and backend infrastructure role requiring deep knowledge of consistency models.",
+    "question_type": "technical",
+    "scores": { "relevance": 96, "depth": 94, "clarity": 90, "confidence": 89, "structure": 87, "sentiment": 76 }
+  },
+  {
+    "question": "Tell me about yourself.",
+    "answer": "I am a full stack engineer with six years of experience, primarily working on fintech and SaaS products. I started my career as a backend engineer in Python and Node.js, and over time developed strong React skills on the frontend. In my most recent role at a payments startup, I led the rebuild of our transaction processing service from a monolith to microservices, which reduced our p99 latency from 800ms to under 200ms. I am passionate about clean API design, distributed systems, and mentoring junior engineers. Outside work, I contribute to open source, particularly around developer tooling. I am looking for a senior IC role at a company where I can work on hard technical problems at scale.",
+    "job_description": "Senior full-stack engineer role at a growing fintech company.",
+    "question_type": "hr",
+    "scores": { "relevance": 90, "depth": 85, "clarity": 92, "confidence": 88, "structure": 83, "sentiment": 87 }
+  },
+  {
+    "question": "How does garbage collection work in Java?",
+    "answer": "Java uses automatic memory management through garbage collection. The heap is divided into generations: the Young Generation has Eden and Survivor spaces, and the Old Generation. New objects are allocated in Eden. When Eden fills up, a Minor GC runs — live objects are moved to Survivor spaces or promoted to Old Gen. When Old Gen fills, a Major or Full GC runs, which is more expensive. Java has several GC algorithms: Serial GC is single-threaded and for small apps; Parallel GC uses multiple threads for throughput; G1 GC divides heap into equal-sized regions for predictable pause times; ZGC and Shenandoah aim for sub-millisecond pause times. You can tune GC through JVM flags like -Xmx, -Xms, and -XX:+UseG1GC. Common issues include memory leaks from unclosed references and excessive Full GC pauses.",
+    "job_description": "Java backend engineering role at an enterprise platform requiring deep JVM knowledge.",
+    "question_type": "technical",
+    "scores": { "relevance": 95, "depth": 93, "clarity": 88, "confidence": 87, "structure": 85, "sentiment": 75 }
+  },
+  {
+    "question": "Describe a situation where you had to work with a difficult teammate.",
+    "answer": "I once worked with a colleague who was technically brilliant but very resistant to code reviews. He would often push back harshly and dismiss feedback publicly, which was affecting team morale. Rather than escalating immediately, I requested a private one-on-one conversation. I acknowledged his technical skills genuinely and shared how his review style was making it hard for the team to give candid feedback. I suggested we do a paired review session together so I could understand his standards better. That conversation shifted things — he became more open to feedback and we ended up collaborating well on the next major feature. I think the key was addressing it directly but privately and leading with respect.",
+    "job_description": "Collaborative engineering culture, strong emphasis on team dynamics and psychological safety.",
+    "question_type": "behavioral",
+    "scores": { "relevance": 91, "depth": 86, "clarity": 88, "confidence": 82, "structure": 90, "sentiment": 79 }
+  },
+  {
+    "question": "What is the time complexity of quicksort?",
+    "answer": "Quicksort has an average time complexity of O(n log n) and a worst-case of O(n squared). The average case occurs when the pivot divides the array into roughly equal halves each time. The worst case is when the pivot is always the smallest or largest element, like when the array is already sorted and you always pick the first element as pivot. The best case is also O(n log n). Space complexity is O(log n) for the recursive call stack on average. To avoid worst-case, real implementations use median-of-three pivot selection or randomize the pivot choice. Introsort, used in many standard libraries, switches from quicksort to heapsort when recursion depth exceeds a threshold to guarantee O(n log n) worst case.",
+    "job_description": "Backend role with competitive programming or algorithm interview rounds.",
+    "question_type": "technical",
+    "scores": { "relevance": 96, "depth": 92, "clarity": 91, "confidence": 89, "structure": 86, "sentiment": 77 }
+  },
+  {
+    "question": "How do you ensure code quality in your team?",
+    "answer": "Code quality is a shared responsibility, not just one person's job. In my team we have mandatory code reviews with at least two reviewers for any production change. We enforce linting and formatting with ESLint and Prettier in CI so style debates don't happen in reviews. We maintain above 80% unit test coverage and write integration tests for all critical paths. We have a definition of done that includes documentation for public APIs. I run bi-weekly architectural discussions where we review recent decisions and flag tech debt. I also do periodic refactoring sprints — we dedicate 20% of each quarter sprint to reducing debt. And I try to lead by example by writing clean PRs with context-rich descriptions.",
+    "job_description": "Senior engineering role with responsibility for team technical standards and code health.",
+    "question_type": "behavioral",
+    "scores": { "relevance": 93, "depth": 89, "clarity": 90, "confidence": 86, "structure": 85, "sentiment": 82 }
+  },
+  {
+    "question": "Explain the CAP theorem.",
+    "answer": "The CAP theorem states that a distributed system can only guarantee two out of three properties simultaneously: Consistency — every read returns the most recent write or an error; Availability — every request receives a response, though it might not be the latest data; and Partition Tolerance — the system continues to operate despite network partitions. Since network partitions are inevitable in distributed systems, the real trade-off is between consistency and availability during a partition. CP systems like HBase and Zookeeper sacrifice availability for consistency. AP systems like Cassandra and DynamoDB sacrifice consistency for availability and use eventual consistency. CA systems don't really exist in distributed settings since you can't ignore partitions. Understanding CAP helps architects make conscious trade-offs based on the application's requirements.",
+    "job_description": "Distributed systems engineer role requiring understanding of consistency models and trade-offs.",
+    "question_type": "technical",
+    "scores": { "relevance": 96, "depth": 93, "clarity": 91, "confidence": 90, "structure": 88, "sentiment": 78 }
+  },
+  {
+    "question": "What are your salary expectations?",
+    "answer": "Based on my research on market rates for senior engineers in this location and the scope of this role, I am targeting a base salary in the range of 140 to 160 thousand dollars. I am open to discussion depending on the full compensation package including equity, bonus, and benefits. I am more focused on finding the right opportunity and team than maximizing base salary alone, so I am flexible if the total comp is competitive.",
+    "job_description": "Compensation-competitive tech company offering equity and performance bonuses.",
+    "question_type": "hr",
+    "scores": { "relevance": 85, "depth": 70, "clarity": 88, "confidence": 82, "structure": 72, "sentiment": 83 }
+  },
+  {
+    "question": "What is a RESTful API and what are its constraints?",
+    "answer": "REST stands for Representational State Transfer. A RESTful API is an architectural style for designing networked applications using HTTP. The six constraints are: Client-server separation — the UI and data storage are decoupled; Stateless — each request contains all information needed, no session state on the server; Cacheable — responses should indicate if they can be cached; Uniform interface — resources are identified by URIs, manipulation is through representations, messages are self-descriptive, and HATEOAS links guide clients; Layered system — clients don't know if they're talking directly to the server or a proxy; and Code on demand — optional, servers can send executable code. In practice, REST APIs use HTTP verbs — GET, POST, PUT, PATCH, DELETE — and return JSON. Versioning is done through URL paths or headers.",
+    "job_description": "API design and backend engineering role.",
+    "question_type": "technical",
+    "scores": { "relevance": 95, "depth": 91, "clarity": 89, "confidence": 87, "structure": 85, "sentiment": 76 }
+  },
+  {
+    "question": "Tell me about a project you are most proud of.",
+    "answer": "I am most proud of building a real-time fraud detection system at my last company. The problem was that our rule-based fraud system was producing too many false positives, blocking legitimate transactions. I proposed migrating to a machine learning approach. I collaborated with the data science team to define features, built the data pipeline using Kafka and Spark Streaming, and integrated the model served via a FastAPI endpoint into our transaction flow with a p99 latency under 50ms. We reduced false positives by 40% while maintaining fraud catch rate. The system processed over 5 million transactions daily. I led a team of four and presented the results to the executive team. It was technically challenging and had direct business impact, which made it very fulfilling.",
+    "job_description": "Senior backend engineer at a fintech company with large-scale data processing requirements.",
+    "question_type": "behavioral",
+    "scores": { "relevance": 93, "depth": 92, "clarity": 90, "confidence": 89, "structure": 91, "sentiment": 89 }
+  },
+  {
+    "question": "What are SOLID principles?",
+    "answer": "SOLID is an acronym for five object-oriented design principles. S is Single Responsibility — a class should have one reason to change. O is Open-Closed — classes should be open for extension but closed for modification. L is Liskov Substitution — objects of a subclass should be substitutable for their parent class without breaking the program. I is Interface Segregation — clients should not be forced to implement interfaces they don't use; prefer many specific interfaces over one general one. D is Dependency Inversion — high-level modules should not depend on low-level modules; both should depend on abstractions. These principles help write maintainable, testable, and scalable code. For example, violating SRP leads to god classes, and violating DIP makes unit testing hard because you can't mock dependencies.",
+    "job_description": "Software engineering role at an enterprise company with emphasis on code architecture.",
+    "question_type": "technical",
+    "scores": { "relevance": 95, "depth": 90, "clarity": 92, "confidence": 88, "structure": 89, "sentiment": 78 }
+  },
+  {
+    "question": "Describe a time you improved system performance.",
+    "answer": "Our analytics dashboard was taking 8 seconds to load for enterprise customers with large datasets. Users were complaining and we were losing renewal conversations. I was assigned to investigate. Using Chrome DevTools and server-side profiling, I identified two bottlenecks: a database query doing a full table scan due to a missing composite index, and the frontend loading all 10,000 data points into a chart at once. I added the missing index on user_id and created_at, which dropped the query from 4s to 80ms. On the frontend I implemented virtual scrolling and pagination — load 100 rows at a time. The dashboard load time dropped from 8 seconds to under 600ms. Customer feedback improved immediately and we documented the profiling approach for the team.",
+    "job_description": "Senior backend engineer focusing on performance engineering and optimization.",
+    "question_type": "behavioral",
+    "scores": { "relevance": 94, "depth": 91, "clarity": 92, "confidence": 88, "structure": 93, "sentiment": 84 }
+  },
+  {
+    "question": "What is the difference between authentication and authorization?",
+    "answer": "Authentication is the process of verifying who you are — confirming identity. Authorization is the process of verifying what you are allowed to do — checking permissions. For example, when you log in to a system with your username and password, that is authentication. When the system checks whether your account has permission to access the admin panel, that is authorization. Common authentication mechanisms include passwords, OAuth tokens, JWTs, and biometrics. Common authorization patterns include role-based access control where roles have predefined permissions, attribute-based access control which is more fine-grained, and ACLs. In code, authentication middleware typically runs first, and authorization checks happen at the resource level. Mixing them up is a common security mistake.",
+    "job_description": "Security-aware backend engineering role at a B2B SaaS company.",
+    "question_type": "technical",
+    "scores": { "relevance": 95, "depth": 88, "clarity": 93, "confidence": 87, "structure": 84, "sentiment": 78 }
+  },
+  {
+    "question": "How do you keep yourself updated with technology?",
+    "answer": "I follow a few high-quality sources consistently rather than trying to read everything. For engineering: the High Scalability blog, Hacker News, and specific engineers I respect on Twitter. I subscribe to newsletters like TLDR and ByteByteGo for system design. I try to read one technical book per quarter — recently finished Designing Data-Intensive Applications. I also contribute to open source which forces me to read real production code. I attend one or two conferences per year and watch conference talks on YouTube from GOTO and Strange Loop. When I learn something new, I try to apply it in a side project or write about it, because teaching is the best way to internalize knowledge.",
+    "job_description": "Fast-moving tech company where continuous learning is a core value.",
+    "question_type": "hr",
+    "scores": { "relevance": 86, "depth": 82, "clarity": 88, "confidence": 83, "structure": 79, "sentiment": 84 }
+  },
+  {
+    "question": "Explain how HTTPS works.",
+    "answer": "HTTPS is HTTP over TLS. When a client connects to an HTTPS server, the TLS handshake happens first. The client sends a ClientHello with supported cipher suites and TLS version. The server responds with ServerHello, selecting a cipher suite, and sends its certificate containing the public key. The client verifies the certificate against a trusted Certificate Authority. They then perform a key exchange — in modern TLS 1.3 this uses ECDHE which provides forward secrecy, meaning even if the private key is later compromised, past sessions can't be decrypted. A session key is derived and all subsequent communication is encrypted symmetrically with AES. This hybrid approach uses asymmetric crypto for key exchange and symmetric crypto for the bulk of data transfer because symmetric is much faster.",
+    "job_description": "Security-aware backend engineering role requiring networking and cryptography knowledge.",
+    "question_type": "technical",
+    "scores": { "relevance": 96, "depth": 93, "clarity": 90, "confidence": 89, "structure": 87, "sentiment": 77 }
+  },
+  {
+    "question": "What motivates you in your work?",
+    "answer": "I am most motivated by solving hard problems that have real user impact. When I work on something and see it being used by thousands of people — and performing well under that load — that gives me a lot of satisfaction. I also thrive when I am learning. If I am not growing, I get restless. The team environment matters a lot to me too. Working with people who care deeply about the quality of what they build and who give and receive feedback openly — that brings out my best work. I find mentoring junior engineers particularly rewarding because the investment compounds — they go on to mentor others.",
+    "job_description": "Mission-driven company looking for intrinsically motivated engineers.",
+    "question_type": "hr",
+    "scores": { "relevance": 85, "depth": 79, "clarity": 87, "confidence": 81, "structure": 74, "sentiment": 90 }
+  },
+  {
+    "question": "What is a deadlock and how do you prevent it?",
+    "answer": "A deadlock occurs when two or more processes are waiting for each other to release resources, forming a circular dependency. The four Coffman conditions must all be present for a deadlock: mutual exclusion, hold and wait, no preemption, and circular wait. Prevention strategies target these conditions: avoid hold-and-wait by requiring processes to acquire all resources at once; enforce a global ordering of resource acquisition to break circular wait — if all threads lock mutex A before mutex B, no circular dependency can form; use lock timeouts so threads give up waiting after a set time; use tryLock instead of blocking lock. In databases, deadlocks are detected and one transaction is killed as the victim. In Java, tools like thread dumps and jstack help diagnose deadlocks in production.",
+    "job_description": "Systems programming role requiring understanding of concurrency and OS fundamentals.",
+    "question_type": "technical",
+    "scores": { "relevance": 95, "depth": 92, "clarity": 88, "confidence": 87, "structure": 86, "sentiment": 75 }
+  }
+]
