@@ -7,7 +7,7 @@ scorer.load()
 # Input
 question = "Why do you want to leave your current job?"
 
-answer = "I want to leave my current job because I want to grow in a professional capacity and take on more challenging projects."
+answer = "no company hate that don't know."
 
 job_description = "Software Engineer role requiring problem-solving, teamwork, and growth mindset."
 
